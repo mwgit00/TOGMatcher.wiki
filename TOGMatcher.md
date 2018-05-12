@@ -1,7 +1,7 @@
-Welcome to the TOGMatcher wiki!
+# Welcome to the TOGMatcher wiki!
 
 
-## Template Source Images
+### Template Source Images
 
 A template source image is a gray scale image with the shape of an object.  The object can be a single solid blob or a combination of solid blobs and blobs with holes.  A "binary" image with pixels of either pure black or pure white is the best starting point when creating a new template.  It gives equal weight to all edges during template matching.  Images with varying shades of gray can also be used.  Edges with lighter contrast should get less weight during template matching.  _No testing has been done with template images that have varying shades of gray._
 
