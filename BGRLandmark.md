@@ -1,0 +1,15 @@
+# Welcome to the BGRLandmark wiki!
+
+### The Application
+
+The application opens a console and a main viewer window.  The main viewer window must have focus (click anywhere in the window) to enable keypress control.  Press '?' to get a display of options.
+
+There is little error checking.  All development was done in the Visual Studio debugging environment.  Considerable work may still be required to make a robust standalone application.
+
+### The Landmark Identification Process
+
+1. Two template matching operations are performed on the gray-scale image, one with a "positive" 2x2 checkerboard pattern (black square in upper left) and one with a "negative" 2x2 checkerboard pattern (black square in upper right).  The match method is **cv::TM_COEFF_NORMED**.  It produces results in the range -1.0 to 1.0.  If the positive pattern has a strong match, there will be a strong _mismatch_ for the negative pattern and vice versa.  The absolute difference of the match results will have peaks for either positive or negative patterns.
+1. Morphological operations find local maxima and a region-of-interest is extracted about each.
+1. Thresholding is done to see if the ROI has a suitable contrast (pixel range) if its minimum is indicative of having some black regions.  Low contrast and/or bright regions may still produce a strong match.  But they are unlikely to be landmarks.
+1. Color matching is performed.  BGR components are checked at the non-black corners.  Thresholding is done to check for sufficient range in the BGR components.  There must be enough difference between the max BGR and min BGR component to indicate the presence of something other than a shade of gray.  Then the components are normalized to be between 0 and 1.  Another threshold is also applied against the normalized "middle" component to see if the color may be close to yellow, magenta, or cyan.  Using BGR as a vector, the minimum distance from ideal yellow, magenta, or cyan is calculated to find the best color match.
+1. A final check is made to see if the color IDs of the bright squares are different from one another.  If this final test passes, it is highly likely that the ROI is a landmark.
