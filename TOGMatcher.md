@@ -8,7 +8,7 @@ There is no error checking.  Invalid file names, a disconnected camera, oversize
 
 ### The Matching Process
 
-The input image is preprocessed with user configurable histogram equalization (CLAHE) and Gaussian blurring.  The 1st order X and Y derivatives of the input image are matched against the 1st order X and Y derivatives of the template image in two separate operations.  The final result is a pixel-by-pixel multiplication of the X and Y results.
+The input image is preprocessed with user configurable histogram equalization (CLAHE) and Gaussian blurring.  The 1st order X and Y derivatives (Sobel filtering) of the input image are matched against the 1st order X and Y derivatives of the template image in two separate operations.  The final result is a pixel-by-pixel multiplication of the X and Y results.
 
 The template matching method is **cv::TM_CORR_NORMED**.  It is ideal since all result values are in the range 0.0 to 1.0.  The range does not depend on the template as with some other methods.  The pixel-by-pixel multiplication values will also be in this range.  Although multiplying two numbers less than 1.0 results in a _smaller_ number, good matches in both X and Y will still result in _larger_ values than poor matches in X and/or Y.
 
